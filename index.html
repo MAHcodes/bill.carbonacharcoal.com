@@ -22,7 +22,7 @@
 :root{--bg:#f6f4f0;--card:#fff;--tx:#1d1d1b;--mut:#7a766e;--ac:#c9822b;--acx:#fff;--bd:#e4dfd6;--dg:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161615;--card:#232321;--tx:#f1eee8;--mut:#a09b91;--bd:#3a3935}}
 :root[data-theme="dark"]{--bg:#161615;--card:#232321;--tx:#f1eee8;--mut:#a09b91;--bd:#3a3935}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0}html{scroll-padding-top:88px}
 body{background:var(--bg);color:var(--tx);font-family:'Tajawal',Tahoma,Arial,sans-serif;font-size:16px;max-width:560px;margin:0 auto;padding:12px 12px 40px}
 header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
 header img{height:42px;max-width:110px;object-fit:contain}
@@ -109,9 +109,9 @@ header .i{width:22px;height:22px}#sxx{padding:0}
 button.xb{flex:none;width:40px;height:40px;min-height:40px;padding:0;border-radius:12px;background:var(--bd)!important;border-color:transparent!important}
 button.addt{width:100%;min-height:48px;margin-top:10px;border-width:1.5px;border-style:dashed;border-color:var(--mut)!important;border-radius:14px;font-weight:500}
 .ftr{position:sticky;bottom:0;z-index:3;background:var(--bg);margin-top:14px;padding:12px 0 calc(4px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--bd)}
-#ovs .sh{padding-top:0;padding-bottom:0}#ovs .sh::before{display:none}
-#ovs .sthd{padding:18px 0 12px}
-#ovs .sthd::before{content:"";display:block;position:absolute;top:8px;left:50%;transform:translateX(-50%);width:40px;height:4px;border-radius:2px;background:var(--bd)}
+#ovs .sh,#ovh .sh{padding-top:0;padding-bottom:0}#ovs .sh::before,#ovh .sh::before{display:none}
+#ovs .sthd,#ovh .sthd{padding:18px 0 12px}
+#ovs .sthd::before,#ovh .sthd::before{content:"";display:block;position:absolute;top:8px;left:50%;transform:translateX(-50%);width:40px;height:4px;border-radius:2px;background:var(--bd)}
 #ovs .ftr{margin-bottom:0;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
 #sx{width:100%;min-height:54px;font-size:17px;font-weight:700;border-width:1.5px;border-radius:14px}
 
@@ -156,10 +156,22 @@ body{padding-bottom:48px}
 .bar b{font-size:22px;color:var(--ac);display:block;line-height:1.2}.bar .p{padding:0 22px}
 .toast{bottom:24px;align-items:center;gap:14px;white-space:nowrap}
 .toast button{min-height:30px;background:none;border:0;color:#e0974a;padding:0 4px;font-weight:700}
+/* history */
+.hbtns{display:flex;align-items:center;gap:4px;margin-inline-start:auto}
+.hbar{display:flex;gap:8px;margin-bottom:10px;padding-top:4px}
+.hbar input{flex:1;min-width:0}
+.hbar select{flex:none;width:auto;max-width:170px}
+#ovh .sh{height:92%}
+.hact{display:flex;margin:6px 0 4px}
+.danger-btn{width:100%;min-height:52px;border-radius:14px;background:rgba(192,57,43,.08)!important;color:var(--dg)!important;border:1px solid rgba(192,57,43,.2)!important;font-weight:700}
+.danger-btn:active{background:var(--dg)!important;color:#fff!important}
+button.g.rst.sv{background:var(--acs);color:var(--ac);border:1px solid rgba(185,114,31,.18)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) button.g.rst.sv{border-color:rgba(224,151,74,.2)}}
+:root[data-theme="dark"] button.g.rst.sv{border-color:rgba(224,151,74,.2)}
 </style>
 </head>
 <body>
-<header><img class="lg" src="assets/brand/logomark.webp" width="42" height="42" alt="كاربونا"><h1>كشف حساب كاربونا</h1><button id="bs" aria-label="الإعدادات"><i data-i="settings"></i></button></header>
+<header><img class="lg" src="assets/brand/logomark.webp" width="42" height="42" alt="كاربونا"><h1>كشف حساب كاربونا</h1><div class="hbtns"><button id="bh" aria-label="السجل"><i data-i="history"></i></button><button id="bs" aria-label="الإعدادات"><i data-i="settings"></i></button></div></header>
 
 <div class="card">
   <span class="ct">بيانات الكشف</span>
@@ -185,7 +197,10 @@ body{padding-bottom:48px}
   
 </div>
 
-<button class="g rst" id="bn"><i data-i="redo"></i>كشف جديد</button>
+<div class="two" style="margin-top:0">
+  <button class="g rst" id="bn" style="margin-top:0"><i data-i="redo"></i>كشف جديد</button>
+  <button class="g rst sv" id="bsv" style="margin-top:0"><i data-i="save"></i>حفظ الكشف</button>
+</div>
 <div class="ov" id="ovc"><div class="sh tall">
   <div class="row" style="margin-bottom:12px"><h2 style="margin:0">اختر الزبون</h2><button id="cx" aria-label="إغلاق" class="xb"><i data-i="x"></i></button></div>
   <input id="cq" placeholder="ابحث أو اكتب اسمًا جديدًا" autocomplete="off">
@@ -220,11 +235,28 @@ body{padding-bottom:48px}
   <div class="ftr"><button class="p" id="sx"><i data-i="check"></i>حفظ</button></div>
   
 </div></div>
+
+<div class="ov" id="ovh"><div class="sh">
+  <div class="sthd"><h2>السجل</h2><button id="hx" aria-label="إغلاق" class="xb"><i data-i="x"></i></button></div>
+  <div class="hbar">
+    <input id="hq" placeholder="بحث بالاسم..." autocomplete="off">
+    <select id="hs" aria-label="ترتيب السجل">
+      <option value="new">الأحدث أولاً</option>
+      <option value="old">الأقدم أولاً</option>
+      <option value="high">الأعلى مبلغًا</option>
+      <option value="low">الأقل مبلغًا</option>
+    </select>
+  </div>
+  <div id="hl"></div>
+  <div class="hact" id="hft"><button id="hda" class="d danger-btn"><i data-i="trash"></i>حذف الكل</button></div>
+</div></div>
 <div class="toast" id="to"></div>
 
 <script>
 const $=id=>document.getElementById(id);
 const P={msg:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><g transform="translate(7.44 7.44) scale(.38)" stroke-width="5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></g>',pencil:'<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/>',chev:'<path d="m6 9 6 6 6-6"/>',minus:'<path d="M5 12h14"/>',settings:'<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
+history:'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>',
+save:'<path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/>',
 x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',plus:'<path d="M5 12h14"/><path d="M12 5v14"/>',check:'<path d="M20 6 9 17l-5-5"/>',
 copy:'<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
 sheet:'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/>',
@@ -233,7 +265,7 @@ redo:'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3
 trash:'<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/>'};
 const ic=n=>{const s=document.createElement('span');s.style.display='inline-flex';s.innerHTML=`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;return s};
 document.querySelectorAll('i[data-i]').forEach(e=>e.replaceWith(ic(e.dataset.i)));
-const K='bill_v1',K0='kashf_v1';
+const K='bill_v1',K0='kashf_v1',KH='bill_history_v1';
 const DEF={logo:'',customers:[],types:[
 {n:'كاربونا',s:[{n:'صندوق كاربونا',p:22},{n:'ربطة كاربونا',p:25.5}]},
 {n:'غولد',s:[{n:'صندوق كاربونا غولد',p:28},{n:'صندوق كاربونا غولد (30)',p:30}]},
@@ -242,12 +274,15 @@ const DEF={logo:'',customers:[],types:[
 draft:{c:'',d:'',paid:'',items:[]}};
 let S;try{S=JSON.parse(localStorage.getItem(K)||localStorage.getItem(K0))||DEF}catch(e){S=DEF}
 S.draft=S.draft||DEF.draft;
+let H=[];try{H=JSON.parse(localStorage.getItem(KH))||[]}catch(e){H=[]}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const saveH=()=>{try{localStorage.setItem(KH,JSON.stringify(H))}catch(e){}};
 const f=n=>String(+(+n).toFixed(2));
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const dfmt=v=>{const[a,b,c]=(v||today()).split('-');return c+'/'+b+'/'+a};
 let tm;const toast=m=>{const t=$('to');t.textContent=m;t.style.display='block';clearTimeout(tm);tm=setTimeout(()=>t.style.display='none',2000)};
 function undo(it,x){const t=$('to');t.replaceChildren(h('span',{textContent:'تم حذف الصنف'}),h('button',{textContent:'تراجع',onclick:()=>{D().items.splice(x,0,it);save();render();t.style.display='none'}}));t.style.display='flex';clearTimeout(tm);tm=setTimeout(()=>t.style.display='none',4500)}
+function undoHist(entry,idx){const t=$('to');t.replaceChildren(h('span',{textContent:'تم حذف الكشف من السجل'}),h('button',{textContent:'تراجع',onclick:()=>{H.splice(Math.min(idx,H.length),0,entry);saveH();drawH();t.style.display='none'}}));t.style.display='flex';clearTimeout(tm);tm=setTimeout(()=>t.style.display='none',4500)}
 function h(tag,p={},...k){const e=document.createElement(tag);for(const a in p){if(a.startsWith('on'))e[a]=p[a];else e[a]=p[a]}k.flat().forEach(x=>e.append(x));return e}
 
 let DL=null;
@@ -260,6 +295,8 @@ if(document.fonts)document.fonts.load('700 20px Tajawal').then(()=>document.font
 const D=()=>S.draft;
 const total=()=>D().items.reduce((a,i)=>a+i.q*i.p,0);
 const paid=()=>+D().paid||0;
+const sumItems=items=>(items||[]).reduce((a,i)=>a+(+i.q||0)*(+i.p||0),0);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
 function text(){
   const d=D(),L=[];
@@ -408,6 +445,55 @@ $('bp').onclick=async()=>{
 $('bn').onclick=()=>{if(!D().items.length||confirmNew()){S.draft={c:'',d:today(),paid:'',items:[]};save();$('dt').value=D().d;$('pd').value='';render()}};
 let armed=0;function confirmNew(){if(armed){armed=0;return true}armed=1;toast('اضغط مرة أخرى لمسح الكشف الحالي');setTimeout(()=>armed=0,2500);return false}
 
+// history
+let histOpen=false;
+function saveCurrent(){
+  const d=D();
+  if(!d.c){toast('اكتب اسم الزبون');$('cu').click();return}
+  if(!d.items.length){toast('أضف صنفًا واحدًا على الأقل');return}
+  remember();
+  H.unshift({id:uid(),ts:Date.now(),c:d.c,d:d.d||today(),paid:d.paid,items:JSON.parse(JSON.stringify(d.items)),total:sumItems(d.items)});
+  if(H.length>200)H.length=200;
+  saveH();
+  toast('تم حفظ الكشف في السجل ✓');
+}
+function drawH(){
+  const q=$('hq').value.trim().toLowerCase(),mode=$('hs').value;
+  let items=H.filter(x=>(x.c||'').toLowerCase().includes(q));
+  items.sort((a,b)=>mode==='old'?a.ts-b.ts:mode==='high'?(b.total||sumItems(b.items))-(a.total||sumItems(a.items)):mode==='low'?(a.total||sumItems(a.items))-(b.total||sumItems(b.items)):b.ts-a.ts);
+  $('hl').replaceChildren(...items.map(e=>{
+    const idx=H.findIndex(x=>x.id===e.id),tot=e.total||sumItems(e.items),name=e.c||'بدون اسم';
+    const card=h('div',{className:'item',onclick:()=>restoreH(e.id)},
+      h('div',{className:'n'},
+        h('div',{className:'nm',textContent:name}),
+        h('div',{className:'sb',textContent:`${dfmt(e.d)} • ${e.items.length} صنف${(+e.paid>0)?' • واصل '+f(e.paid)+'$':''}`})),
+      h('b',{},f(tot)+'$'),
+      h('button',{className:'d del',title:'حذف',onclick:ev=>{ev.stopPropagation();const [gone]=H.splice(idx,1);saveH();drawH();undoHist(gone,idx)}},ic('trash')));
+    return card;
+  }));
+  if(!items.length)$('hl').append(h('div',{className:'empty',textContent:q?'لا توجد نتائج مطابقة':'السجل فارغ'}));
+  $('hft').style.display=H.length?'':'none';
+}
+function restoreH(id){
+  const e=H.find(x=>x.id===id);if(!e)return;
+  S.draft={c:e.c,d:e.d,paid:e.paid||'',items:JSON.parse(JSON.stringify(e.items))};
+  save();$('dt').value=D().d;$('pd').value=D().paid;render();closeH();toast('تم تحميل الكشف ✓');
+}
+function openH(){histOpen=true;$('hq').value='';$('hs').value='new';drawH();$('ovh').classList.add('on');try{history.pushState({h:1},'')}catch(e){}}
+function closeH(){if(!histOpen)return;histOpen=false;$('ovh').classList.remove('on');try{if(history.state&&history.state.h)history.back()}catch(e){}}
+$('bh').onclick=openH;$('hx').onclick=closeH;
+$('ovh').onclick=e=>{if(e.target===$('ovh'))closeH()};
+$('hq').oninput=drawH;$('hs').onchange=drawH;
+$('hda').onclick=()=>{
+  if(!H.length)return;
+  if(!$('hda').dataset.armed){$('hda').dataset.armed='1';toast('اضغط مرة أخرى لحذف كل السجل');setTimeout(()=>delete $('hda').dataset.armed,2500);return}
+  delete $('hda').dataset.armed;
+  const gone=H.slice();H=[];saveH();drawH();
+  const t=$('to');t.replaceChildren(h('span',{textContent:'تم حذف كل السجل'}),h('button',{textContent:'تراجع',onclick:()=>{H=gone;saveH();drawH();t.style.display='none'}}));t.style.display='flex';clearTimeout(tm);tm=setTimeout(()=>t.style.display='none',4500);
+};
+$('bsv').onclick=saveCurrent;
+addEventListener('popstate',()=>{if(histOpen)closeH();else if(setOpen)closeSet(false)});
+
 // settings
 function renderSet(){
   $('sl').replaceChildren(...S.types.map((t,ti)=>{
@@ -457,7 +543,6 @@ function closeSet(keep){
   if(!keep){const changed=JSON.stringify({t:S.types,c:S.customers})!==snap,o=JSON.parse(snap);S.types=o.t;S.customers=o.c;save();if(changed)toast('تم تجاهل التعديلات')}
   render();
   try{if(history.state&&history.state.s)history.back()}catch(e){}}
-addEventListener('popstate',()=>{if(setOpen)closeSet(false)});
 function swipeClose(ov,close){
   const sh=ov.firstElementChild;let y0=null,dy=0;
   sh.addEventListener('touchstart',e=>{y0=sh.scrollTop<=0?e.touches[0].clientY:null;dy=0;sh.style.transition='none'},{passive:true});
@@ -465,6 +550,7 @@ function swipeClose(ov,close){
   sh.addEventListener('touchend',()=>{if(y0===null)return;sh.style.transition='transform .2s';const d=dy;dy=0;y0=null;sh.style.transform='';if(d>110)close()});
 }
 swipeClose($('ovs'),()=>closeSet(false));
+swipeClose($('ovh'),closeH);
 swipeClose($('ovd'),()=>$('dx').click());
 swipeClose($('ove'),()=>$('ec').click());
 swipeClose($('ovc'),()=>$('cx').click());
