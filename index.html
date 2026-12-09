@@ -159,9 +159,10 @@ body{padding-bottom:48px}
 /* history */
 .hbtns{display:flex;align-items:center;gap:4px;margin-inline-start:auto}
 .hbar{display:flex;gap:8px;margin-bottom:10px;padding-top:4px}
-.hbar input{flex:1;min-width:0}
+.hbar .sel{flex:1;min-width:0}
 .hbar select{flex:none;width:auto;max-width:170px}
 #ovh .sh{height:92%}
+#ovhc{z-index:24}
 .hact{display:flex;margin:6px 0 4px}
 .danger-btn{width:100%;min-height:52px;border-radius:14px;background:rgba(192,57,43,.08)!important;color:var(--dg)!important;border:1px solid rgba(192,57,43,.2)!important;font-weight:700}
 .danger-btn:active{background:var(--dg)!important;color:#fff!important}
@@ -206,6 +207,11 @@ button.g.rst.sv{background:var(--acs);color:var(--ac);border:1px solid rgba(185,
   <input id="cq" placeholder="ابحث أو اكتب اسمًا جديدًا" autocomplete="off">
   <div id="cls" style="margin-top:8px"></div>
 </div></div>
+<div class="ov" id="ovhc"><div class="sh tall">
+  <div class="row" style="margin-bottom:12px"><h2 style="margin:0">اختر الزبون</h2><button id="hcx" aria-label="إغلاق" class="xb"><i data-i="x"></i></button></div>
+  <input id="hcq" placeholder="ابحث عن زبون في السجل" autocomplete="off">
+  <div id="hcl" style="margin-top:8px"></div>
+</div></div>
 <div class="ov" id="ovd"><div class="sh">
   <div class="row" style="margin-bottom:6px"><h2 id="dn" style="margin:0;font-size:17px"></h2><button id="dx" aria-label="إغلاق" class="xb"><i data-i="x"></i></button></div>
   <label>النوع</label><select id="dtp"></select>
@@ -239,7 +245,7 @@ button.g.rst.sv{background:var(--acs);color:var(--ac);border:1px solid rgba(185,
 <div class="ov" id="ovh"><div class="sh">
   <div class="sthd"><h2>السجل</h2><button id="hx" aria-label="إغلاق" class="xb"><i data-i="x"></i></button></div>
   <div class="hbar">
-    <input id="hq" placeholder="بحث بالاسم..." autocomplete="off">
+    <button type="button" class="sel" id="hc"><span id="hcn"></span><i data-i="chev"></i></button>
     <select id="hs" aria-label="ترتيب السجل">
       <option value="new">الأحدث أولاً</option>
       <option value="old">الأقدم أولاً</option>
@@ -446,7 +452,12 @@ $('bn').onclick=()=>{if(!D().items.length||confirmNew()){S.draft={c:'',d:today()
 let armed=0;function confirmNew(){if(armed){armed=0;return true}armed=1;toast('اضغط مرة أخرى لمسح الكشف الحالي');setTimeout(()=>armed=0,2500);return false}
 
 // history
-let histOpen=false;
+let histOpen=false,hFilter='';
+function histNames(){
+  const out=[];
+  H.forEach(e=>{const n=(e.c||'').trim();if(n&&!out.some(x=>x.toLowerCase()===n.toLowerCase()))out.push(n)});
+  return out;
+}
 function saveCurrent(){
   const d=D();
   if(!d.c){toast('اكتب اسم الزبون');$('cu').click();return}
@@ -458,8 +469,8 @@ function saveCurrent(){
   toast('تم حفظ الكشف في السجل ✓');
 }
 function drawH(){
-  const q=$('hq').value.trim().toLowerCase(),mode=$('hs').value;
-  let items=H.filter(x=>(x.c||'').toLowerCase().includes(q));
+  const mode=$('hs').value,q=hFilter.toLowerCase();
+  let items=H.filter(x=>!q||(x.c||'').toLowerCase()===q);
   items.sort((a,b)=>mode==='old'?a.ts-b.ts:mode==='high'?(b.total||sumItems(b.items))-(a.total||sumItems(a.items)):mode==='low'?(a.total||sumItems(a.items))-(b.total||sumItems(b.items)):b.ts-a.ts);
   $('hl').replaceChildren(...items.map(e=>{
     const idx=H.findIndex(x=>x.id===e.id),tot=e.total||sumItems(e.items),name=e.c||'بدون اسم';
@@ -471,7 +482,8 @@ function drawH(){
       h('button',{className:'d del',title:'حذف',onclick:ev=>{ev.stopPropagation();const [gone]=H.splice(idx,1);saveH();drawH();undoHist(gone,idx)}},ic('trash')));
     return card;
   }));
-  if(!items.length)$('hl').append(h('div',{className:'empty',textContent:q?'لا توجد نتائج مطابقة':'السجل فارغ'}));
+  if(!items.length)$('hl').append(h('div',{className:'empty',textContent:hFilter?'لا توجد نتائج مطابقة':'السجل فارغ'}));
+  $('hcn').textContent=hFilter||'كل الزبائن';$('hcn').className=hFilter?'':'ph';
   $('hft').style.display=H.length?'':'none';
 }
 function restoreH(id){
@@ -479,16 +491,30 @@ function restoreH(id){
   S.draft={c:e.c,d:e.d,paid:e.paid||'',items:JSON.parse(JSON.stringify(e.items))};
   save();$('dt').value=D().d;$('pd').value=D().paid;render();closeH();toast('تم تحميل الكشف ✓');
 }
-function openH(){histOpen=true;$('hq').value='';$('hs').value='new';drawH();$('ovh').classList.add('on');try{history.pushState({h:1},'')}catch(e){}}
+function openH(){histOpen=true;hFilter='';$('hs').value='new';drawH();$('ovh').classList.add('on');try{history.pushState({h:1},'')}catch(e){}}
 function closeH(){if(!histOpen)return;histOpen=false;$('ovh').classList.remove('on');try{if(history.state&&history.state.h)history.back()}catch(e){}}
+function openHC(){$('hcq').value='';drawHC();$('ovhc').classList.add('on');setTimeout(()=>$('hcq').focus(),60)}
+function closeHC(){$('ovhc').classList.remove('on')}
+function drawHC(){
+  const q=$('hcq').value.trim().toLowerCase(),r=[];
+  r.push(h('button',{className:'cr'+(!hFilter?' on':''),onclick:()=>{hFilter='';drawH();closeHC()}},'كل الزبائن',hFilter?'':ic('check')));
+  const names=histNames().filter(n=>n.toLowerCase().includes(q));
+  names.forEach(n=>r.push(h('button',{className:'cr'+(n===hFilter?' on':''),onclick:()=>{hFilter=n;drawH();closeHC()}},n,n===hFilter?ic('check'):'')));
+  if(!names.length)r.push(h('div',{className:'empty',textContent:'لا يوجد زبائن مطابقون'}));
+  $('hcl').replaceChildren(...r);
+}
+$('hc').onclick=openHC;$('hcx').onclick=closeHC;
+$('hcq').oninput=drawHC;
+$('hcq').onkeydown=e=>{if(e.key!=='Enter')return;const q=$('hcq').value.trim().toLowerCase();if(!q)return;const l=histNames().filter(n=>n.toLowerCase().includes(q));if(l.length===1){hFilter=l[0];drawH();closeHC()}};
+$('ovhc').onclick=e=>{if(e.target===$('ovhc'))closeHC()};
 $('bh').onclick=openH;$('hx').onclick=closeH;
 $('ovh').onclick=e=>{if(e.target===$('ovh'))closeH()};
-$('hq').oninput=drawH;$('hs').onchange=drawH;
+$('hs').onchange=drawH;
 $('hda').onclick=()=>{
   if(!H.length)return;
   if(!$('hda').dataset.armed){$('hda').dataset.armed='1';toast('اضغط مرة أخرى لحذف كل السجل');setTimeout(()=>delete $('hda').dataset.armed,2500);return}
   delete $('hda').dataset.armed;
-  const gone=H.slice();H=[];saveH();drawH();
+  const gone=H.slice();H=[];hFilter='';saveH();drawH();
   const t=$('to');t.replaceChildren(h('span',{textContent:'تم حذف كل السجل'}),h('button',{textContent:'تراجع',onclick:()=>{H=gone;saveH();drawH();t.style.display='none'}}));t.style.display='flex';clearTimeout(tm);tm=setTimeout(()=>t.style.display='none',4500);
 };
 $('bsv').onclick=saveCurrent;
@@ -551,6 +577,7 @@ function swipeClose(ov,close){
 }
 swipeClose($('ovs'),()=>closeSet(false));
 swipeClose($('ovh'),closeH);
+swipeClose($('ovhc'),closeHC);
 swipeClose($('ovd'),()=>$('dx').click());
 swipeClose($('ove'),()=>$('ec').click());
 swipeClose($('ovc'),()=>$('cx').click());
