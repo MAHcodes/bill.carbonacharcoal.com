@@ -185,26 +185,9 @@ body{padding-bottom:48px}
 button.g.rst.sv{background:var(--acs);color:var(--ac);border:1px solid rgba(185,114,31,.18)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) button.g.rst.sv{border-color:rgba(224,151,74,.2)}}
 :root[data-theme="dark"] button.g.rst.sv{border-color:rgba(224,151,74,.2)}
-#splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#1b1b19;color:#f3f0ea;transition:opacity .38s ease;will-change:opacity}
-#splash img{width:min(38vw,148px);height:auto;animation:spulse 1.6s ease-in-out infinite}
-#splash .spt{font-size:17px;font-weight:700;letter-spacing:.3px;color:#f3f0ea}
-#splash .spb{width:44px;height:3px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden}
-#splash .spb::after{content:"";display:block;width:45%;height:100%;border-radius:3px;background:#b9721f;animation:spbar 1.1s ease-in-out infinite}
-#splash.off{opacity:0;pointer-events:none}
-@keyframes spulse{0%,100%{transform:scale(.965)}50%{transform:scale(1)}}
-@keyframes spbar{0%{transform:translateX(150%)}100%{transform:translateX(-150%)}}
 </style>
 </head>
 <body>
-<div id="splash"><img src="assets/brand/logomark-lg.webp" width="148" height="148" alt="كاربونا"><span class="spt">كشف حساب كاربونا</span><span class="spb"></span></div>
-<script>
-(function(){
-  var s=document.getElementById('splash');if(!s)return;
-  function off(){if(!s||s.classList.contains('off'))return;s.classList.add('off');setTimeout(function(){s.remove()},420)}
-  addEventListener('load',function(){setTimeout(off,450)});
-  setTimeout(off,3000);
-})();
-</script>
 <header><img class="lg" src="assets/brand/logomark.webp" width="42" height="42" alt="كاربونا"><h1>كشف حساب كاربونا</h1><div class="hbtns"><button id="bh" aria-label="السجل"><i data-i="history"></i></button><button id="bs" aria-label="الإعدادات"><i data-i="settings"></i></button></div></header>
 
 <div class="card">
