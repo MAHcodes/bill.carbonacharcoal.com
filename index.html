@@ -65,8 +65,14 @@ label{font-size:13px;font-weight:500;margin:12px 0 6px}
 input,select{min-height:var(--h);border-radius:12px;padding:0 14px;background:var(--bg);font-size:16px}
 input:focus,select:focus{outline:2px solid var(--ac);outline-offset:0;border-color:transparent}
 input[type=date]{padding-inline:14px}
-input[type=date]::-webkit-calendar-picker-indicator{margin:0;padding:0 8px;opacity:.7;cursor:pointer}
-input[type=date]::-moz-calendar-picker-indicator{margin:0;padding:0 8px;opacity:.7;cursor:pointer}
+select,input[type=date]{--arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2377736a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-image:var(--arrow);background-repeat:no-repeat;background-position:left 14px center;background-size:16px 16px;padding-inline-end:42px}
+select{-webkit-appearance:none;appearance:none;-moz-appearance:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) select,:root:not([data-theme="light"]) input[type=date]{--arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a29d92' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}}
+:root[data-theme="dark"] select,:root[data-theme="dark"] input[type=date]{--arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a29d92' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
+input[type=date]{cursor:pointer;-webkit-appearance:none}
+input[type=date]::-webkit-calendar-picker-indicator{display:none;-webkit-appearance:none;appearance:none;width:0;height:0;margin:0;padding:0;opacity:0}
+input[type=date]::-webkit-inner-spin-button{display:none;-webkit-appearance:none}
+input[type=date]::-moz-calendar-picker-indicator{display:none;width:0;height:0;margin:0;padding:0;opacity:0}
 button{min-height:var(--h);border-radius:12px;padding:0 16px;font-weight:500;background:var(--bg);border:1px solid var(--bd);transition:transform .08s}
 button:active{transform:scale(.97)}
 button.p{background:var(--ac);color:#fff;border-color:var(--ac);font-weight:700}
@@ -113,6 +119,16 @@ button.addt{width:100%;min-height:48px;margin-top:10px;border-width:1.5px;border
 #ovs .sthd,#ovh .sthd{padding:18px 0 12px}
 #ovs .sthd::before,#ovh .sthd::before{content:"";display:block;position:absolute;top:8px;left:50%;transform:translateX(-50%);width:40px;height:4px;border-radius:2px;background:var(--bd)}
 #ovs .ftr{margin-bottom:0;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+#ovcf{z-index:30;align-items:center}
+.cfm{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px;width:calc(100% - 36px);max-width:340px;margin:18px;box-shadow:0 10px 30px rgba(0,0,0,.22)}
+.cfm h2{margin:0 0 8px;font-size:18px}
+.cfm p{margin:0 0 16px;color:var(--mut);font-size:14px;line-height:1.7}
+.cfacts{display:grid;grid-template-columns:1fr;gap:8px}
+.cfacts button{min-height:46px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:7px}
+#ovcf .cfacts .keep{background:var(--ac);border:1px solid var(--ac);color:#fff}
+#ovcf .cfacts .keep:active{filter:brightness(.92)}
+#ovcf .cfacts .discard{background:rgba(192,57,43,.1);border:1px solid rgba(192,57,43,.2);color:var(--dg)}
+#ovcf .cfacts .discard:active{background:var(--dg);color:#fff}
 #sx{width:100%;min-height:54px;font-size:17px;font-weight:700;border-width:1.5px;border-radius:14px}
 
 
@@ -242,6 +258,12 @@ button.g.rst.sv{background:var(--acs);color:var(--ac);border:1px solid rgba(185,
   
 </div></div>
 
+<div class="ov" id="ovcf" role="dialog" aria-modal="true" aria-labelledby="cft"><div class="cfm">
+  <h2 id="cft">تعديلات غير محفوظة</h2>
+  <p>لديك تعديلات غير محفوظة في الإعدادات. هل تريد تجاهلها؟</p>
+  <div class="cfacts"><button id="cfd" class="discard"><i data-i="trash"></i>تجاهل التعديلات</button><button id="cfk" class="keep"><i data-i="pencil"></i>متابعة التعديل</button></div>
+</div></div>
+
 <div class="ov" id="ovh"><div class="sh">
   <div class="sthd"><h2>السجل</h2><button id="hx" aria-label="إغلاق" class="xb"><i data-i="x"></i></button></div>
   <div class="hbar">
@@ -349,7 +371,7 @@ $('ba').onclick=()=>{
   $('et').replaceChildren(...S.types.map((t,i)=>h('option',{value:i,textContent:t.n})));
   if(S.types[pt])$('et').value=pt;
   fillSubs();if(S.types[pt]&&S.types[pt].s[ps]){$('es').value=ps;setPrice()}
-  $('eq').value=1;$('ove').classList.add('on');setTimeout(()=>{$('eq').focus();$('eq').select()},60)};
+  $('eq').value=1;$('ove').classList.add('on')};
 $('et').onchange=fillSubs;$('es').onchange=setPrice;
 $('ec').onclick=()=>$('ove').classList.remove('on');
 $('ek').onclick=()=>add();
@@ -518,7 +540,13 @@ $('hda').onclick=()=>{
   const t=$('to');t.replaceChildren(h('span',{textContent:'تم حذف كل السجل'}),h('button',{textContent:'تراجع',onclick:()=>{H=gone;saveH();drawH();t.style.display='none'}}));t.style.display='flex';clearTimeout(tm);tm=setTimeout(()=>t.style.display='none',4500);
 };
 $('bsv').onclick=saveCurrent;
-addEventListener('popstate',()=>{if(histOpen)closeH();else if(setOpen)closeSet(false)});
+addEventListener('popstate',()=>{
+  if(histOpen)closeH();
+  else if(setOpen){
+    if(setDirty()){try{history.pushState({s:1},'')}catch(e){}}
+    requestCloseSet();
+  }
+});
 
 // settings
 function renderSet(){
@@ -538,7 +566,7 @@ function renderSet(){
 }
 let snap='';
 $('bs').onclick=openSet;
-$('sxx').onclick=()=>closeSet(false);
+$('sxx').onclick=requestCloseSet;
 
 
 $('sx').onclick=()=>closeSet(true);
@@ -560,7 +588,24 @@ let ei=-1,edTypeTouched=false;
 Object.defineProperty($('pv'),'textContent',{set(v){this.value=v;fit()},get(){return this.value}});
 function fit(){const t=$('pv');t.style.height='auto';t.style.height=Math.max(180,t.scrollHeight+2)+'px'}
 $('pv').oninput=fit;
-let setOpen=false;
+let setOpen=false,cfAnswer=null;
+function setDirty(){return JSON.stringify({t:S.types,c:S.customers})!==snap}
+function askDiscard(){
+  if(cfAnswer)return;
+  return new Promise(res=>{cfAnswer=res;$('ovcf').classList.add('on')});
+}
+function answerDiscard(ok){
+  const r=cfAnswer;cfAnswer=null;
+  $('ovcf').classList.remove('on');
+  if(r)r(ok);
+}
+async function requestCloseSet(){
+  if(!setOpen||cfAnswer)return;
+  if(!setDirty()||await askDiscard())closeSet(false);
+}
+$('cfd').onclick=()=>answerDiscard(true);
+$('cfk').onclick=()=>answerDiscard(false);
+$('ovcf').onclick=e=>{if(e.target===$('ovcf'))answerDiscard(false)};
 function openSet(){snap=JSON.stringify({t:S.types,c:S.customers});$('sq').value='';renderSet();$('ovs').classList.add('on');setOpen=true;try{history.pushState({s:1},'')}catch(e){}}
 function closeSet(keep){
   if(!setOpen)return;setOpen=false;
@@ -575,7 +620,7 @@ function swipeClose(ov,close){
   sh.addEventListener('touchmove',e=>{if(y0===null)return;if(sh.scrollTop>0){y0=null;sh.style.transform='';return}dy=e.touches[0].clientY-y0;if(dy>0){e.preventDefault();sh.style.transform=`translateY(${dy}px)`}else{dy=0;sh.style.transform=''}},{passive:false});
   sh.addEventListener('touchend',()=>{if(y0===null)return;sh.style.transition='transform .2s';const d=dy;dy=0;y0=null;sh.style.transform='';if(d>110)close()});
 }
-swipeClose($('ovs'),()=>closeSet(false));
+swipeClose($('ovs'),requestCloseSet);
 swipeClose($('ovh'),closeH);
 swipeClose($('ovhc'),closeHC);
 swipeClose($('ovd'),()=>$('dx').click());
@@ -603,7 +648,7 @@ function openEd(x){
   const si=ti>=0&&S.types[ti]&&S.types[ti].s?S.types[ti].s.findIndex(s=>s.n===i.n):-1;
   if(si>=0)$('dsp').value=si;
   $('dq').value=i.q;$('dp').value=i.p;
-  $('ovd').classList.add('on');setTimeout(()=>$('dq').focus(),60)
+  $('ovd').classList.add('on')
 }
 function saveEd(){
   const q=+$('dq').value,p=+$('dp').value;
@@ -618,7 +663,7 @@ $('dqm').onclick=()=>{$('dq').value=Math.max(1,(+$('dq').value||1)-1)};$('dqp').
 $('dq').onkeydown=$('dp').onkeydown=e=>{if(e.key==='Enter')saveEd()};
 $('ovd').onclick=e=>{if(e.target===$('ovd'))$('dx').click()};
 $('ove').onclick=e=>{if(e.target===$('ove'))$('ec').click()};
-$('ovs').onclick=e=>{if(e.target===$('ovs'))closeSet(false)};
+$('ovs').onclick=e=>{if(e.target===$('ovs'))requestCloseSet()};
 document.addEventListener('focusin',e=>{if(e.target.type==='number')setTimeout(()=>e.target.select(),0)});
 </script>
 </body>
