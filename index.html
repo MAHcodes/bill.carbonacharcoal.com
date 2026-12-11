@@ -359,8 +359,8 @@ function text(){
   const isInv=d.docType==='invoice';
   const title=isInv?'فاتورة':'كشف حساب';
   const totalLabel='مجموع';
-  const paidLabel=isInv?'مدفوع':'واصل';
-  const remainLabel=isInv?'متبقي':'باقي';
+  const paidLabel='واصل';
+  const remainLabel='باقي';
   L.push(`${title} السيد ${d.c||'...'} المحترم`,dfmt(d.d),'');
   d.items.forEach((i,idx)=>{
     const lines=[`${f(i.q)} ${i.n} * ${f(i.p)} = *${f(itemTotal(i))}$*`];
