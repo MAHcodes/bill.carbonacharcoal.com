@@ -552,7 +552,7 @@ function drawPDF(){
     T(b,M,y,'left',sz,col,700);T(a,bx,y,'left',sz,col,700);
     y+=big?66:56};
   line('المجموع',f(total())+'$');
-  if(paid()>0){line('الواصل',f(paid())+'$');line('الباقي',f(total()-paid())+'$',true)}
+  if(paid()>0){line('الواصل  ',f(paid())+'$');line('الباقي',f(total()-paid())+'$',true)}
   x.save();x.direction='ltr';
   const fs=24,fy=H-60,url='https://carbonacharcoal.com',tel='+961 71 371 514';
   x.font=`400 ${fs}px Tajawal,Tahoma,Arial,sans-serif`;
