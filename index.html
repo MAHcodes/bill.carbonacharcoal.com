@@ -399,7 +399,7 @@ function render(){
   $('cn').textContent=d.c||'اختر أو أضف زبونًا';$('cn').className=d.c?'':'ph';
 }
 $('dt').value=D().d||today();D().d=$('dt').value;$('pd').value=D().paid;
-function openCu(){$('cq').value='';drawCu();$('ovc').classList.add('on');setOvOpen(true);setTimeout(()=>$('cq').focus(),60)}
+function openCu(){$('cq').value='';drawCu();$('ovc').classList.add('on');setOvOpen(true)}
 function pick(c){D().c=c;remember();$('ovc').classList.remove('on');setOvOpen(false)}
 function drawCu(){
   const q=$('cq').value.trim(),l=S.customers.filter(c=>c.includes(q)),r=[];
