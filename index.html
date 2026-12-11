@@ -380,8 +380,8 @@ function render(){
   const d=D();
   const isInv=d.docType==='invoice';
   const totalLabel='المجموع';
-  const paidLabel=isInv?'مدفوع':'الواصل';
-  const remainLabel=isInv?'متبقي':'الباقي';
+  const paidLabel='الواصل';
+  const remainLabel='الباقي';
   $('its').replaceChildren(...d.items.map((i,x)=>{
     const sub=[h('div',{className:'nm',textContent:`${f(i.q)} ${i.n} × ${f(i.p)}`})];
     if(itemHasPaid(i)) sub.push(h('div',{className:'sb',textContent:`${paidLabel}: ${f(itemPaid(i))}$ • ${remainLabel}: ${f(itemRemain(i))}$`}));
@@ -416,7 +416,7 @@ $('pd').oninput=e=>{D().paid=e.target.value;save();render()};
 // entry sheet
 function fillSubs(){const t=S.types[$('et').value];$('es').replaceChildren(...(t?t.s:[]).map((s,i)=>h('option',{value:i,textContent:`${s.n} — ${f(s.p)}$`})));setPrice()}
 function setPrice(){const t=S.types[$('et').value],s=t&&t.s[$('es').value];$('ep').value=s?s.p:''}
-function showECalc(){const q=+$('eq').value||0,p=+$('ep').value||0,paid=$('epaid').value,tot=q*p;const isInv=(D().docType||'statement')==='invoice';const tl='المجموع',pl=isInv?'مدفوع':'واصل',rl=isInv?'متبقي':'باقي';$('ecalc').textContent=(paid!=='' && tot)?(`${tl}: ${f(tot)}$ • ${pl}: ${f(+paid||0)}$ • ${rl}: ${f(tot-(+paid||0))}$`):''}
+function showECalc(){const q=+$('eq').value||0,p=+$('ep').value||0,paid=$('epaid').value,tot=q*p;const tl='المجموع',pl='واصل',rl='باقي';$('ecalc').textContent=(paid!=='' && tot)?(`${tl}: ${f(tot)}$ • ${pl}: ${f(+paid||0)}$ • ${rl}: ${f(tot-(+paid||0))}$`):''}
 $('ba').onclick=()=>{
   if(!S.types.length){toast('أضف أنواعًا من الإعدادات');return}
   const pt=$('et').value,ps=$('es').value;
@@ -601,9 +601,8 @@ function drawH(){
   items.sort((a,b)=>mode==='old'?a.ts-b.ts:mode==='high'?(b.total||sumItems(b.items))-(a.total||sumItems(a.items)):mode==='low'?(a.total||sumItems(a.items))-(b.total||sumItems(b.items)):b.ts-a.ts);
   $('hl').replaceChildren(...items.map(e=>{
     const idx=H.findIndex(x=>x.id===e.id),tot=e.total||sumItems(e.items),name=e.c||'بدون اسم';
-    const isInv=e.docType==='invoice';
-    const typeLabel=isInv?'فاتورة':'كشف حساب';
-    const paidLabel=isInv?'مدفوع':'واصل';
+    const typeLabel=e.docType==='invoice'?'فاتورة':'كشف حساب';
+    const paidLabel='واصل';
     const card=h('div',{className:'item',onclick:()=>restoreH(e.id)},
       h('div',{className:'n'},
         h('div',{className:'nm',textContent:name}),
@@ -716,10 +715,10 @@ function updateDocTypeUI(){
   const dt=D().docType||'statement';
   const isInv=dt==='invoice';
   const firstCt=document.querySelector('.ct');
-  if(firstCt) firstCt.textContent=isInv?'بيانات الفاتورة':'بيانات الكشف';
+  if(firstCt) firstCt.textContent='بيانات الكشف';
   const bnTxt=$('bnTxt'), bsvTxt=$('bsvTxt');
-  if(bnTxt) bnTxt.textContent=isInv?'فاتورة جديدة':'كشف جديد';
-  if(bsvTxt) bsvTxt.textContent=isInv?'حفظ الفاتورة':'حفظ الكشف';
+  if(bnTxt) bnTxt.textContent='كشف جديد';
+  if(bsvTxt) bsvTxt.textContent='حفظ الكشف';
 }
 initDocType();
 
@@ -812,7 +811,7 @@ $('sq').oninput=drawSc;
 $('sq').onkeydown=e=>{if(e.key!=='Enter')return;const q=$('sq').value.trim();if(q&&!S.customers.includes(q))addSc(q)};$('pv').value=text();fit();
 function fillDSubs(){const t=S.types[$('dtp').value];$('dsp').replaceChildren(...((t&&t.s)||[]).map((s,i)=>h('option',{value:i,textContent:`${s.n} — ${f(s.p)}$`})));setDPrice();showDCalc()}
 function setDPrice(){const t=S.types[$('dtp').value],s=t&&t.s&&t.s[$('dsp').value];$('dp').value=s?s.p:'';showDCalc()}
-function showDCalc(){const q=+$('dq').value||0,p=+$('dp').value||0,paid=$('dpaid').value,tot=q*p;const isInv=(D().docType||'statement')==='invoice';const tl='المجموع',pl=isInv?'مدفوع':'واصل',rl=isInv?'متبقي':'باقي';$('dcalc').textContent=(paid!=='' && tot)?(`${tl}: ${f(tot)}$ • ${pl}: ${f(+paid||0)}$ • ${rl}: ${f(tot-(+paid||0))}$`):''}
+function showDCalc(){const q=+$('dq').value||0,p=+$('dp').value||0,paid=$('dpaid').value,tot=q*p;const tl='المجموع',pl='واصل',rl='باقي';$('dcalc').textContent=(paid!=='' && tot)?(`${tl}: ${f(tot)}$ • ${pl}: ${f(+paid||0)}$ • ${rl}: ${f(tot-(+paid||0))}$`):''}
 function openEd(x){
   const i=D().items[x];ei=x;edTypeTouched=false;
   $('dn').textContent=i.n;
