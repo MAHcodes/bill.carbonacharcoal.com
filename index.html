@@ -700,8 +700,8 @@ function initDocType(){
   const sel=$('docType');
   if(sel){
     sel.replaceChildren(
-      h('option',{value:'statement',selected:saved==='statement',textContent:'كشف حساب كاربونا'}),
-      h('option',{value:'invoice',selected:saved==='invoice',textContent:'فاتورة كاربونا'})
+      h('option',{value:'statement',selected:saved==='statement',textContent:'كشف حساب'}),
+      h('option',{value:'invoice',selected:saved==='invoice',textContent:'فاتورة'})
     );
     sel.value=saved;
     if(!sel.dataset.bound){
