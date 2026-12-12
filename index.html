@@ -715,10 +715,10 @@ function updateDocTypeUI(){
   const dt=D().docType||'statement';
   const isInv=dt==='invoice';
   const firstCt=document.querySelector('.ct');
-  if(firstCt) firstCt.textContent='بيانات الكشف';
+  if(firstCt) firstCt.textContent=isInv?'بيانات الفاتورة':'بيانات الكشف';
   const bnTxt=$('bnTxt'), bsvTxt=$('bsvTxt');
-  if(bnTxt) bnTxt.textContent='كشف جديد';
-  if(bsvTxt) bsvTxt.textContent='حفظ الكشف';
+  if(bnTxt) bnTxt.textContent=isInv?'فاتورة جديدة':'كشف جديد';
+  if(bsvTxt) bsvTxt.textContent=isInv?'حفظ الفاتورة':'حفظ الكشف';
 }
 initDocType();
 
