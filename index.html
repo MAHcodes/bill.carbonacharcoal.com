@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Carbona</title>
-<meta name="description" content="تطبيق جوال بالعربية لإنشاء كشف حساب للزبائن لشركة كاربونا للفحم. يضيف أصنافًا بالنوع والنوع الفرعي والكمية، ثم ينسخ النص لواتساب أو يصدّر ملف Excel أو PDF. يشبه تطبيق فواتير بسيط.">
+<meta name="description" content="تطبيق جوال بالعربية لإنشاء كشف حساب للزبائن لشركة كاربونا للفحم. يضيف أصنافًا بالنوع والنوع الفرعي والكمية، ثم ينسخ النص أو يشاركه لواتساب أو يصدّر ملف PDF. يشبه تطبيق فواتير بسيط.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes">
@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="icon" href="assets/icons/icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
-<script src="vendor/xlsx.full.min.js"></script>
+
 <script src="vendor/jspdf.umd.min.js"></script>
 <style>
 :root{--bg:#f6f4f0;--card:#fff;--tx:#1d1d1b;--mut:#7a766e;--ac:#c9822b;--acx:#fff;--bd:#e4dfd6;--dg:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -218,7 +218,8 @@ button.g.rst.sv{background:var(--acs);color:var(--ac);border:1px solid rgba(185,
   <span class="ct">معاينة النص</span>
   <textarea id="pv" spellcheck="false"></textarea>
   <div class="two" style="margin-top:0"><button class="cp" id="bc"><i data-i="copy"></i>نسخ</button><button class="cp" id="bw"><i data-i="msg"></i>مشاركة</button></div>
-  <div class="two"><button id="bx"><i data-i="sheet"></i>ملف Excel</button><button id="bp"><i data-i="file"></i>ملف PDF</button></div>
+  <div class="two"><button id="bp"><i data-i="file"></i>معاينة PDF</button><button id="bwp" class="cp"><i data-i="wa"></i>مشاركة PDF</button></div>
+  <div id="pdfPrevWrap" style="display:none;margin-top:12px"><img id="pdfPrev" alt="معاينة PDF" style="width:100%;height:auto;border:1px solid var(--bd);border-radius:12px;background:#fff;display:block"></div>
   
   
 </div>
@@ -305,7 +306,7 @@ function setOvOpen(on){
   if(on===false){document.body.classList.toggle('ov-open',!!document.querySelector('.ov.on'));return}
   document.body.classList.toggle('ov-open',!!document.querySelector('.ov.on'));
 }
-const P={msg:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><g transform="translate(7.44 7.44) scale(.38)" stroke-width="5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></g>',pencil:'<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/>',chev:'<path d="m6 9 6 6 6-6"/>',minus:'<path d="M5 12h14"/>',settings:'<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
+const P={wa:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><g transform="translate(7.44 7.44) scale(.38)" stroke-width="5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></g>',msg:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><g transform="translate(7.44 7.44) scale(.38)" stroke-width="5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></g>',pencil:'<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/>',chev:'<path d="m6 9 6 6 6-6"/>',minus:'<path d="M5 12h14"/>',settings:'<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
 history:'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>',
 save:'<path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/>',
 x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',plus:'<path d="M5 12h14"/><path d="M12 5v14"/>',check:'<path d="M20 6 9 17l-5-5"/>',
@@ -450,36 +451,6 @@ async function out(name,data){
   try{await DL.save({filename:name,data});toast('تم الحفظ ✓')}catch(e){if(e&&e.code!=='declined')toast('تعذر الحفظ')}}
 const fname=ext=>`${D().docType==='invoice'?'فاتورة':'كشف حساب'} ${D().c} ${dfmt(D().d).replace(/\//g,'-')}.${ext}`;
 
-// excel
-$('bx').onclick=()=>{
-  if(!need())return;const d=D();
-  const isInv=d.docType==='invoice';
-  const title=isInv?'فاتورة':'كشف حساب';
-  const totalLabel='مجموع';
-  const paidLabel=isInv?'مدفوع':'واصل';
-  const remainLabel=isInv?'متبقي':'باقي';
-  const hasItemPaid=d.items.some(itemHasPaid);
-  const rows=[[`${title} السيد ${d.c} المحترم`],[dfmt(d.d)],[], hasItemPaid?['#','الصنف','الكمية','السعر ($)','المجموع ($)',paidLabel+' ($)',remainLabel+' ($)']:['#','الصنف','الكمية','السعر ($)','المجموع ($)']];
-  d.items.forEach((i,x)=>{
-    const row=[x+1,i.n,i.q,i.p,+f(itemTotal(i))];
-    if(hasItemPaid) row.push(itemHasPaid(i)?+f(itemPaid(i)):'', itemHasPaid(i)?+f(itemRemain(i)):'');
-    rows.push(row);
-  });
-  rows.push([]);
-  if(hasItemPaid){
-    rows.push(['','','','',totalLabel,+f(total())]);
-    if(paid()>0)rows.push(['','','','',paidLabel,+f(paid())],['','','','',remainLabel,+f(total()-paid())]);
-  } else {
-    rows.push(['','','',totalLabel,+f(total())]);
-    if(paid()>0)rows.push(['','','',paidLabel,paid()],['','','',remainLabel,+f(total()-paid())]);
-  }
-  const ws=XLSX.utils.aoa_to_sheet(rows);
-  ws['!cols']=hasItemPaid?[{wch:5},{wch:42},{wch:10},{wch:12},{wch:14},{wch:14},{wch:14}]:[{wch:5},{wch:42},{wch:10},{wch:12},{wch:14}];
-  ws['!views']=[{RTL:true}];
-  const wb=XLSX.utils.book_new();wb.Workbook={Views:[{RTL:true}]};
-  XLSX.utils.book_append_sheet(wb,ws,title);
-  out(fname('xlsx'),XLSX.write(wb,{bookType:'xlsx',type:'array'}))};
-
 // pdf (drawn on canvas so Arabic shapes correctly)
 function drawPDF(){
   const d=D(),W=1240,M=80,RH=64;
@@ -565,15 +536,50 @@ function drawPDF(){
     {x:W-M-tw,y:fy-fs*0.75,w:tw,h:fs*1.5,url:'tel:+96171371514'}
   ];
   return c}
-$('bp').onclick=async()=>{
-  if(!need())return;
+async function makePDFBlob(){
   if(!BRAND.mark||!BRAND.word)await brandReady;
   const c=drawPDF(),w=210,hmm=c.height*w/c.width;
   const doc=new jspdf.jsPDF({unit:'mm',format:[w,hmm],orientation:hmm>w?'portrait':'landscape'});
   doc.addImage(c.toDataURL('image/jpeg',.92),'JPEG',0,0,w,hmm);
   const sc=w/c.width;
   (c._links||[]).forEach(l=>doc.link(l.x*sc,l.y*sc,l.w*sc,l.h*sc,{url:l.url}));
-  out(fname('pdf'),doc.output('blob'))};
+  return doc.output('blob');
+}
+let pdfPrevUrl='';
+function hidePDFPreview(){
+  const wrap=$('pdfPrevWrap'),img=$('pdfPrev');
+  if(pdfPrevUrl){URL.revokeObjectURL(pdfPrevUrl);pdfPrevUrl='';}
+  img.removeAttribute('src');
+  wrap.style.display='none';
+  $('bp').innerHTML='';$('bp').append(ic('file'),document.createTextNode('معاينة PDF'));
+}
+$('bp').onclick=async()=>{
+  if(!need())return;
+  const wrap=$('pdfPrevWrap');
+  if(wrap.style.display!=='none'){ hidePDFPreview(); return; }
+  if(!BRAND.mark||!BRAND.word)await brandReady;
+  const c=drawPDF();
+  const blob=await new Promise(res=>c.toBlob(res,'image/jpeg',0.92));
+  if(!blob){ toast('تعذر إنشاء المعاينة'); return; }
+  if(pdfPrevUrl) URL.revokeObjectURL(pdfPrevUrl);
+  pdfPrevUrl=URL.createObjectURL(blob);
+  $('pdfPrev').src=pdfPrevUrl;
+  wrap.style.display='block';
+  $('bp').innerHTML='';$('bp').append(ic('file'),document.createTextNode('إخفاء المعاينة'));
+  wrap.scrollIntoView({behavior:'smooth',block:'nearest'});
+};
+$('bwp').onclick=async()=>{
+  if(!need())return;
+  const name=fname('pdf');
+  const blob=await makePDFBlob();
+  const file=new File([blob],name,{type:'application/pdf'});
+  if(navigator.canShare && navigator.canShare({files:[file]})){
+    try{ await navigator.share({files:[file],title:name}); return; }
+    catch(e){ if(e && e.name==='AbortError') return; }
+  }
+  await out(name,blob);
+  window.open('https://wa.me/?text='+encodeURIComponent(text()),'_blank');
+};
 
 $('bn').onclick=()=>{if(!D().items.length||confirmNew()){const dt=D().docType||'statement';S.draft={c:'',d:today(),paid:'',items:[],docType:dt};save();$('dt').value=D().d;$('pd').value='';initDocType();render()}};
 let armed=0;function confirmNew(){if(armed){armed=0;return true}armed=1;toast(D().docType==='invoice'?'اضغط مرة أخرى لمسح الفاتورة الحالية':'اضغط مرة أخرى لمسح الكشف الحالي');setTimeout(()=>armed=0,2500);return false}
