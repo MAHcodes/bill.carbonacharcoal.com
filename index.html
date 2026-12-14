@@ -517,14 +517,18 @@ function drawPDF(){
     });
   }
   x.fillStyle='#c9822b';x.fillRect(M,y+4,W-2*M,3);y+=50;
-  const line=(a,b,big)=>{
+  const valueX=M;
+  const sumRows=[[totalLabel,'$'+f(total()),false]];
+  if(paid()>0) sumRows.push([paidLabel,'$'+f(paid()),false],[remainLabel,'$'+f(total()-paid()),true]);
+  let maxValueW=0,maxLabelW=0;
+  sumRows.forEach(([a,b,big])=>{x.font=`700 ${big?38:32}px Tajawal,Tahoma,Arial,sans-serif`;maxValueW=Math.max(maxValueW,x.measureText(b).width);maxLabelW=Math.max(maxLabelW,x.measureText(a).width)});
+  const labelX=valueX+maxValueW+70+maxLabelW;
+  sumRows.forEach(([a,b,big])=>{
     const sz=big?38:32,col=big?'#c9822b':'#1d1d1b';
-    x.font=`700 ${sz}px Tajawal,Tahoma,Arial,sans-serif`;
-    const bx=M+x.measureText(b).width+sz*1.5;
-    T(b,M,y,'left',sz,col,700);T(a,bx,y,'left',sz,col,700);
-    y+=big?66:56};
-  line('المجموع','$'+f(total()));
-  if(paid()>0){line('الواصل  ','$'+f(paid()));line('الباقي','$'+f(total()-paid()),true)}
+    T(b,valueX,y,'left',sz,col,700);
+    T(a,labelX,y,'right',sz,col,700);
+    y+=big?66:56;
+  });
   x.save();x.direction='ltr';
   const fs=24,fy=H-60,url='https://carbonacharcoal.com',tel='+961 71 371 514';
   x.font=`400 ${fs}px Tajawal,Tahoma,Arial,sans-serif`;
