@@ -364,17 +364,17 @@ function text(){
   const remainLabel='باقي';
   L.push(`${title} السيد ${d.c||'...'} المحترم`,dfmt(d.d),'');
   d.items.forEach((i,idx)=>{
-    const lines=[`${f(i.q)} ${i.n} * ${f(i.p)} = *${f(itemTotal(i))}$*`];
+    const lines=[`${f(i.q)} ${i.n} * ${f(i.p)} = *$${f(itemTotal(i))}*`];
     if(itemHasPaid(i)){
-      lines.push(`${totalLabel} = *${f(itemTotal(i))}$*`);
-      lines.push(`${paidLabel} = *${f(itemPaid(i))}$*`);
-      lines.push(`${remainLabel} = *${f(itemRemain(i))}$*`);
+      lines.push(`${totalLabel} = *$${f(itemTotal(i))}*`);
+      lines.push(`${paidLabel} = *$${f(itemPaid(i))}*`);
+      lines.push(`${remainLabel} = *$${f(itemRemain(i))}*`);
     }
     L.push(lines.join('\n'));
     if(idx<d.items.length-1) L.push('');
   });
-  L.push('',`${totalLabel} = *${f(total())}$*`);
-  if(paid()>0){L.push(`${paidLabel} = *${f(paid())}$*`, `${remainLabel} = *${f(total()-paid())}$*`)}
+  L.push('',`${totalLabel} = *$${f(total())}*`);
+  if(paid()>0){L.push(`${paidLabel} = *$${f(paid())}*`, `${remainLabel} = *$${f(total()-paid())}*`)}
   return L.join('\n');
 }
 function render(){
@@ -385,16 +385,16 @@ function render(){
   const remainLabel='الباقي';
   $('its').replaceChildren(...d.items.map((i,x)=>{
     const sub=[h('div',{className:'nm',textContent:`${f(i.q)} ${i.n} × ${f(i.p)}`})];
-    if(itemHasPaid(i)) sub.push(h('div',{className:'sb',textContent:`${paidLabel}: ${f(itemPaid(i))}$ • ${remainLabel}: ${f(itemRemain(i))}$`}));
+    if(itemHasPaid(i)) sub.push(h('div',{className:'sb',textContent:`${paidLabel}: $${f(itemPaid(i))} • ${remainLabel}: $${f(itemRemain(i))}`}));
     return h('div',{className:'item',onclick:()=>openEd(x)},
       h('div',{className:'n'},...sub),
-      h('b',{},f(itemTotal(i))+'$'),
+      h('b',{},'$'+f(itemTotal(i))),
       h('button',{className:'d del',onclick:e=>{e.stopPropagation();const it=d.items.splice(x,1)[0];save();render();undo(it,x)}},ic('trash')));
   }));
   if(!d.items.length)$('its').append(h('div',{className:'empty',textContent:'لا توجد أصناف بعد'}));
   const t=h('div',{});
-  t.append(h('div',{className:'tot'},h('span',{},totalLabel),h('b',{},f(total())+'$')));
-  if(paid()>0){t.append(h('div',{className:'tot'},h('span',{},paidLabel),h('b',{},f(paid())+'$')),h('div',{className:'tot big'},h('span',{},remainLabel),h('span',{},f(total()-paid())+'$')))}
+  t.append(h('div',{className:'tot'},h('span',{},totalLabel),h('b',{},'$'+f(total()))));
+  if(paid()>0){t.append(h('div',{className:'tot'},h('span',{},paidLabel),h('b',{},'$'+f(paid()))),h('div',{className:'tot big'},h('span',{},remainLabel),h('span',{},'$'+f(total()-paid()))))}
   $('tt').replaceChildren(t);
   $('pv').textContent=text();
   $('cn').textContent=d.c||'اختر أو أضف زبونًا';$('cn').className=d.c?'':'ph';
@@ -416,9 +416,9 @@ $('dt').oninput=e=>{D().d=e.target.value;save();$('pv').textContent=text();refre
 $('pd').oninput=e=>{D().paid=e.target.value;save();render()};
 
 // entry sheet
-function fillSubs(){const t=S.types[$('et').value];$('es').replaceChildren(...(t?t.s:[]).map((s,i)=>h('option',{value:i,textContent:`${s.n} — ${f(s.p)}$`})));setPrice()}
+function fillSubs(){const t=S.types[$('et').value];$('es').replaceChildren(...(t?t.s:[]).map((s,i)=>h('option',{value:i,textContent:`${s.n} — $${f(s.p)}`})));setPrice()}
 function setPrice(){const t=S.types[$('et').value],s=t&&t.s[$('es').value];$('ep').value=s?s.p:''}
-function showECalc(){const q=+$('eq').value||0,p=+$('ep').value||0,paid=$('epaid').value,tot=q*p;const tl='المجموع',pl='واصل',rl='باقي';$('ecalc').textContent=(paid!=='' && tot)?(`${tl}: ${f(tot)}$ • ${pl}: ${f(+paid||0)}$ • ${rl}: ${f(tot-(+paid||0))}$`):''}
+function showECalc(){const q=+$('eq').value||0,p=+$('ep').value||0,paid=$('epaid').value,tot=q*p;const tl='المجموع',pl='واصل',rl='باقي';$('ecalc').textContent=(paid!=='' && tot)?(`${tl}: $${f(tot)} • ${pl}: $${f(+paid||0)} • ${rl}: $${f(tot-(+paid||0))}`):''}
 $('ba').onclick=()=>{
   if(!S.types.length){toast('أضف أنواعًا من الإعدادات');return}
   const pt=$('et').value,ps=$('es').value;
@@ -495,10 +495,10 @@ function drawPDF(){
       let nm=i.n;x.font='400 24px Tajawal,Tahoma,sans-serif';while(x.measureText(nm).width>nameMax&&nm.length>4)nm=nm.slice(0,-2);if(nm!==i.n)nm+='…';
       T(nm,nameR,y+26,'right',24);
       T(f(i.q),qtyC,y+26,'center',24);
-      T(f(i.p)+'$',priceC,y+26,'center',24);
-      T(f(itemTotal(i))+'$',totalC,y+26,'center',24,'#1d1d1b',700);
-      T((itemHasPaid(i)?f(itemPaid(i)): '0')+'$',paidC,y+26,'center',24,itemHasPaid(i)?'#7a766e':'#7a766e');
-      T(f(itemHasPaid(i)?itemRemain(i):itemTotal(i))+'$',remainC,y+26,'center',24,'#1d1d1b',700);
+      T('$'+f(i.p),priceC,y+26,'center',24);
+      T('$'+f(itemTotal(i)),totalC,y+26,'center',24,'#1d1d1b',700);
+      T('$'+(itemHasPaid(i)?f(itemPaid(i)): '0'),paidC,y+26,'center',24,itemHasPaid(i)?'#7a766e':'#7a766e');
+      T('$'+f(itemHasPaid(i)?itemRemain(i):itemTotal(i)),remainC,y+26,'center',24,'#1d1d1b',700);
       y+=RH;
     });
   } else {
@@ -512,7 +512,7 @@ function drawPDF(){
       T(String(k+1),numR,y+26,'right',26);
       let nm=i.n;x.font='400 26px Tajawal,Tahoma,sans-serif';while(x.measureText(nm).width>nameMax&&nm.length>4)nm=nm.slice(0,-2);if(nm!==i.n)nm+='…';
       T(nm,nameR,y+26,'right',26);
-      T(f(i.q),qtyC,y+26,'center',26);T(f(i.p)+'$',priceC,y+26,'center',26);T(f(itemTotal(i))+'$',totalC,y+26,'center',26,'#1d1d1b',700);
+      T(f(i.q),qtyC,y+26,'center',26);T('$'+f(i.p),priceC,y+26,'center',26);T('$'+f(itemTotal(i)),totalC,y+26,'center',26,'#1d1d1b',700);
       y+=RH;
     });
   }
@@ -523,8 +523,8 @@ function drawPDF(){
     const bx=M+x.measureText(b).width+sz*1.5;
     T(b,M,y,'left',sz,col,700);T(a,bx,y,'left',sz,col,700);
     y+=big?66:56};
-  line('المجموع',f(total())+'$');
-  if(paid()>0){line('الواصل  ',f(paid())+'$');line('الباقي',f(total()-paid())+'$',true)}
+  line('المجموع','$'+f(total()));
+  if(paid()>0){line('الواصل  ','$'+f(paid()));line('الباقي','$'+f(total()-paid()),true)}
   x.save();x.direction='ltr';
   const fs=24,fy=H-60,url='https://carbonacharcoal.com',tel='+961 71 371 514';
   x.font=`400 ${fs}px Tajawal,Tahoma,Arial,sans-serif`;
@@ -613,8 +613,8 @@ function drawH(){
     const card=h('div',{className:'item',onclick:()=>restoreH(e.id)},
       h('div',{className:'n'},
         h('div',{className:'nm',textContent:name}),
-        h('div',{className:'sb',textContent:`${typeLabel} • ${dfmt(e.d)} • ${e.items.length} صنف${(+e.paid>0)?' • '+paidLabel+' '+f(e.paid)+'$':''}`})),
-      h('b',{},f(tot)+'$'),
+        h('div',{className:'sb',textContent:`${typeLabel} • ${dfmt(e.d)} • ${e.items.length} صنف${(+e.paid>0)?' • '+paidLabel+' '+'$'+f(e.paid):''}`})),
+      h('b',{},'$'+f(tot)),
       h('button',{className:'d del',title:'حذف',onclick:ev=>{ev.stopPropagation();const [gone]=H.splice(idx,1);saveH();drawH();undoHist(gone,idx)}},ic('trash')));
     return card;
   }));
@@ -816,9 +816,9 @@ function drawSc(){
   $('sc').replaceChildren(...r)}
 $('sq').oninput=drawSc;
 $('sq').onkeydown=e=>{if(e.key!=='Enter')return;const q=$('sq').value.trim();if(q&&!S.customers.includes(q))addSc(q)};$('pv').value=text();fit();
-function fillDSubs(){const t=S.types[$('dtp').value];$('dsp').replaceChildren(...((t&&t.s)||[]).map((s,i)=>h('option',{value:i,textContent:`${s.n} — ${f(s.p)}$`})));setDPrice();showDCalc()}
+function fillDSubs(){const t=S.types[$('dtp').value];$('dsp').replaceChildren(...((t&&t.s)||[]).map((s,i)=>h('option',{value:i,textContent:`${s.n} — $${f(s.p)}`})));setDPrice();showDCalc()}
 function setDPrice(){const t=S.types[$('dtp').value],s=t&&t.s&&t.s[$('dsp').value];$('dp').value=s?s.p:'';showDCalc()}
-function showDCalc(){const q=+$('dq').value||0,p=+$('dp').value||0,paid=$('dpaid').value,tot=q*p;const tl='المجموع',pl='واصل',rl='باقي';$('dcalc').textContent=(paid!=='' && tot)?(`${tl}: ${f(tot)}$ • ${pl}: ${f(+paid||0)}$ • ${rl}: ${f(tot-(+paid||0))}$`):''}
+function showDCalc(){const q=+$('dq').value||0,p=+$('dp').value||0,paid=$('dpaid').value,tot=q*p;const tl='المجموع',pl='واصل',rl='باقي';$('dcalc').textContent=(paid!=='' && tot)?(`${tl}: $${f(tot)} • ${pl}: $${f(+paid||0)} • ${rl}: $${f(tot-(+paid||0))}`):''}
 function openEd(x){
   const i=D().items[x];ei=x;edTypeTouched=false;
   $('dn').textContent=i.n;
