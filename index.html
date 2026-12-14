@@ -492,8 +492,8 @@ function drawPDF(){
   const isInv=d.docType==='invoice';
   const title=isInv?'فاتورة':'كشف حساب';
   const totalLabel='المجموع';
-  const paidLabel=isInv?'مدفوع':'الواصل';
-  const remainLabel=isInv?'متبقي':'الباقي';
+  const paidLabel='الواصل';
+  const remainLabel='الباقي';
   x.fillStyle='#1f1f1f';x.fillRect(0,0,W,16);
   let y;
   const mS=104,mY=28,gap=30,wH=mS*0.75,wW=wH*5194/772;
@@ -525,8 +525,8 @@ function drawPDF(){
       T(f(i.q),qtyC,y+26,'center',24);
       T(f(i.p)+'$',priceC,y+26,'center',24);
       T(f(itemTotal(i))+'$',totalC,y+26,'center',24,'#1d1d1b',700);
-      T(itemHasPaid(i)?f(itemPaid(i))+'$':'-',paidC,y+26,'center',24,itemHasPaid(i)?'#7a766e':'#a7a29a');
-      T(itemHasPaid(i)?f(itemRemain(i))+'$':'-',remainC,y+26,'center',24,itemHasPaid(i)?'#1d1d1b':'#a7a29a',itemHasPaid(i)?700:400);
+      T((itemHasPaid(i)?f(itemPaid(i)): '0')+'$',paidC,y+26,'center',24,itemHasPaid(i)?'#7a766e':'#7a766e');
+      T(f(itemHasPaid(i)?itemRemain(i):itemTotal(i))+'$',remainC,y+26,'center',24,'#1d1d1b',700);
       y+=RH;
     });
   } else {
