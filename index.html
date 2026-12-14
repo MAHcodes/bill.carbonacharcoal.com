@@ -319,10 +319,10 @@ const ic=n=>{const s=document.createElement('span');s.style.display='inline-flex
 document.querySelectorAll('i[data-i]').forEach(e=>e.replaceWith(ic(e.dataset.i)));
 const K='bill_v1',K0='kashf_v1',KH='bill_history_v1';
 const DEF={logo:'',customers:[],types:[
-{n:'كاربونا',s:[{n:'صندوق كاربونا',p:22},{n:'ربطة كاربونا',p:25.5}]},
-{n:'غولد',s:[{n:'صندوق كاربونا غولد',p:28},{n:'صندوق كاربونا غولد (30)',p:30}]},
-{n:'كولومبي',s:[{n:'ربطة كولومبي ارغيلة',p:21},{n:'شوال كولومبي ارغيلة (10 كلغ دكمة)',p:21}]},
-{n:'نيجيري',s:[{n:'ربطة نيجيري شوي (10كلغ)',p:11},{n:'ربطة نيجيري شوي (18كلغ)',p:20},{n:'شوال نيجيري ارغيلة (10كلغ دكمة)',p:15}]}],
+{n:'كاربونا',s:[{n:'صندوق كاربونا (10 كلغ)',p:22},{n:'ربطة كاربونا (24*400غ)',p:25}]},
+{n:'غولد',s:[{n:'صندوق كاربونا غولد (10 كلغ)',p:28}]},
+{n:'كولومبي',s:[{n:'ربطة كولومبي ارغيلة (9 كلغ)',p:21},{n:'شوال كولومبي ارغيلة (10 كلغ)',p:21}]},
+{n:'نيجيري',s:[{n:'ربطة نيجيري شوي (10 كلغ)',p:11},{n:'ربطة نيجيري شوي (18 كلغ)',p:20},{n:'شوال نيجيري شوي (10 كلغ)',p:10},{n:'شوال نيجيري ارغيلة (10 كلغ)',p:15}]}],
 draft:{c:'',d:'',paid:'',items:[],docType:'statement'}};
 let S;try{S=JSON.parse(localStorage.getItem(K)||localStorage.getItem(K0))||DEF}catch(e){S=DEF}
 S.draft=S.draft||DEF.draft;
