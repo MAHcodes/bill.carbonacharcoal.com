@@ -218,7 +218,7 @@ button.g.rst.sv{background:var(--acs);color:var(--ac);border:1px solid rgba(185,
   <span class="ct">معاينة النص</span>
   <textarea id="pv" spellcheck="false"></textarea>
   <div class="two" style="margin-top:0"><button class="cp" id="bc"><i data-i="copy"></i>نسخ</button><button class="cp" id="bw"><i data-i="msg"></i>مشاركة</button></div>
-  <div class="two"><button id="bp"><i data-i="file"></i>معاينة PDF</button><button id="bwp" class="cp"><i data-i="wa"></i>مشاركة PDF</button></div>
+  <div class="two"><button id="bp"><i data-i="file"></i>معاينة PDF</button><button id="bwp" class="cp"><i data-i="save"></i>حفظ PDF</button></div>
   <div id="pdfPrevWrap" style="display:none;margin-top:12px"><img id="pdfPrev" alt="معاينة PDF" style="width:100%;height:auto;border:1px solid var(--bd);border-radius:12px;background:#fff;display:block"></div>
   
   
@@ -398,6 +398,7 @@ function render(){
   $('tt').replaceChildren(t);
   $('pv').textContent=text();
   $('cn').textContent=d.c||'اختر أو أضف زبونًا';$('cn').className=d.c?'':'ph';
+  refreshPDFPreview();
 }
 $('dt').value=D().d||today();D().d=$('dt').value;$('pd').value=D().paid;
 function openCu(){$('cq').value='';drawCu();$('ovc').classList.add('on');setOvOpen(true)}
@@ -411,7 +412,7 @@ function drawCu(){
 $('cu').onclick=openCu;$('cq').oninput=drawCu;$('cx').onclick=()=>{$('ovc').classList.remove('on');setOvOpen(false)};setOvOpen(false);
 $('ovc').onclick=e=>{if(e.target===$('ovc'))$('cx').click()};
 $('cq').onkeydown=e=>{if(e.key!=='Enter')return;const q=$('cq').value.trim();if(!q)return;const l=S.customers.filter(c=>c.includes(q));pick(!S.customers.includes(q)&&l.length===1?l[0]:q)};
-$('dt').oninput=e=>{D().d=e.target.value;save();$('pv').textContent=text()};
+$('dt').oninput=e=>{D().d=e.target.value;save();$('pv').textContent=text();refreshPDFPreview()};
 $('pd').oninput=e=>{D().paid=e.target.value;save();render()};
 
 // entry sheet
@@ -545,40 +546,40 @@ async function makePDFBlob(){
   (c._links||[]).forEach(l=>doc.link(l.x*sc,l.y*sc,l.w*sc,l.h*sc,{url:l.url}));
   return doc.output('blob');
 }
-let pdfPrevUrl='';
+let pdfPrevUrl='',pdfPrevToken=0;
 function hidePDFPreview(){
   const wrap=$('pdfPrevWrap'),img=$('pdfPrev');
+  pdfPrevToken++;
   if(pdfPrevUrl){URL.revokeObjectURL(pdfPrevUrl);pdfPrevUrl='';}
   img.removeAttribute('src');
   wrap.style.display='none';
   $('bp').innerHTML='';$('bp').append(ic('file'),document.createTextNode('معاينة PDF'));
 }
+async function refreshPDFPreview(){
+  const wrap=$('pdfPrevWrap');
+  if(wrap.style.display==='none') return;
+  const tok=++pdfPrevToken;
+  if(!BRAND.mark||!BRAND.word)await brandReady;
+  const c=drawPDF();
+  const blob=await new Promise(res=>c.toBlob(res,'image/jpeg',0.92));
+  if(tok!==pdfPrevToken || wrap.style.display==='none') return;
+  if(!blob){ toast('تعذر تحديث المعاينة'); return; }
+  if(pdfPrevUrl) URL.revokeObjectURL(pdfPrevUrl);
+  pdfPrevUrl=URL.createObjectURL(blob);
+  $('pdfPrev').src=pdfPrevUrl;
+}
 $('bp').onclick=async()=>{
   if(!need())return;
   const wrap=$('pdfPrevWrap');
   if(wrap.style.display!=='none'){ hidePDFPreview(); return; }
-  if(!BRAND.mark||!BRAND.word)await brandReady;
-  const c=drawPDF();
-  const blob=await new Promise(res=>c.toBlob(res,'image/jpeg',0.92));
-  if(!blob){ toast('تعذر إنشاء المعاينة'); return; }
-  if(pdfPrevUrl) URL.revokeObjectURL(pdfPrevUrl);
-  pdfPrevUrl=URL.createObjectURL(blob);
-  $('pdfPrev').src=pdfPrevUrl;
   wrap.style.display='block';
   $('bp').innerHTML='';$('bp').append(ic('file'),document.createTextNode('إخفاء المعاينة'));
-  wrap.scrollIntoView({behavior:'smooth',block:'nearest'});
+  await refreshPDFPreview();
+  if(wrap.style.display!=='none') wrap.scrollIntoView({behavior:'smooth',block:'nearest'});
 };
 $('bwp').onclick=async()=>{
   if(!need())return;
-  const name=fname('pdf');
-  const blob=await makePDFBlob();
-  const file=new File([blob],name,{type:'application/pdf'});
-  if(navigator.canShare && navigator.canShare({files:[file]})){
-    try{ await navigator.share({files:[file],title:name}); return; }
-    catch(e){ if(e && e.name==='AbortError') return; }
-  }
-  await out(name,blob);
-  window.open('https://wa.me/?text='+encodeURIComponent(text()),'_blank');
+  out(fname('pdf'),await makePDFBlob());
 };
 
 $('bn').onclick=()=>{if(!D().items.length||confirmNew()){const dt=D().docType||'statement';S.draft={c:'',d:today(),paid:'',items:[],docType:dt};save();$('dt').value=D().d;$('pd').value='';initDocType();render()}};
