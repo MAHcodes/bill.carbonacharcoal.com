@@ -582,7 +582,7 @@ $('bwp').onclick=async()=>{
   out(fname('pdf'),await makePDFBlob());
 };
 
-$('bn').onclick=()=>{if(!D().items.length||confirmNew()){const dt=D().docType||'statement';S.draft={c:'',d:today(),paid:'',items:[],docType:dt};save();$('dt').value=D().d;$('pd').value='';initDocType();render()}};
+$('bn').onclick=()=>{if(!D().items.length||confirmNew()){const dt=D().docType||'statement';S.draft={c:'',d:today(),paid:'',items:[],docType:dt};save();$('dt').value=D().d;$('pd').value='';hidePDFPreview();initDocType();render()}};
 let armed=0;function confirmNew(){if(armed){armed=0;return true}armed=1;toast(D().docType==='invoice'?'اضغط مرة أخرى لمسح الفاتورة الحالية':'اضغط مرة أخرى لمسح الكشف الحالي');setTimeout(()=>armed=0,2500);return false}
 
 // history
