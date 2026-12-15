@@ -366,7 +366,6 @@ function text(){
   d.items.forEach((i,idx)=>{
     const lines=[`${f(i.q)} ${i.n} * ${f(i.p)} = *$${f(itemTotal(i))}*`];
     if(itemHasPaid(i)){
-      lines.push(`${totalLabel} = *$${f(itemTotal(i))}*`);
       lines.push(`${paidLabel} = *$${f(itemPaid(i))}*`);
       lines.push(`${remainLabel} = *$${f(itemRemain(i))}*`);
     }
