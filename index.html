@@ -632,7 +632,7 @@ function restoreH(id){
 }
 function openH(){histOpen=true;hFilter='';$('hs').value='new';drawH();$('ovh').classList.add('on');setOvOpen(true);try{history.pushState({h:1},'')}catch(e){}}
 function closeH(){if(!histOpen)return;histOpen=false;$('ovh').classList.remove('on');setOvOpen(false);try{if(history.state&&history.state.h)history.back()}catch(e){}}
-function openHC(){$('hcq').value='';drawHC();$('ovhc').classList.add('on');setOvOpen(true);setTimeout(()=>$('hcq').focus(),60)}
+function openHC(){$('hcq').value='';drawHC();$('ovhc').classList.add('on');setOvOpen(true)}
 function closeHC(){$('ovhc').classList.remove('on');setOvOpen(false)}
 function drawHC(){
   const q=$('hcq').value.trim().toLowerCase(),r=[];
